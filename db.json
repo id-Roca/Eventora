@@ -10,7 +10,7 @@
       "location": "Regensburg, Bavaria, Germany",
       "price": 0,
       "capacity": 50,
-      "availableSpots": 50,
+      "availableSpots": 40,
       "format": "in-person"
     },
     {
@@ -23,7 +23,7 @@
       "location": "Nuremberg, Bavaria, Germany",
       "price": 25,
       "capacity": 12,
-      "availableSpots": 8,
+      "availableSpots": 3,
       "format": "in-person"
     },
     {
@@ -88,7 +88,7 @@
       "location": "Bodenmais, Bavaria, Germany",
       "price": 8,
       "capacity": 20,
-      "availableSpots": 14,
+      "availableSpots": 11,
       "format": "in-person"
     },
     {
