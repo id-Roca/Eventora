@@ -7,9 +7,9 @@ export const Route = createFileRoute('/__public/signup/$')({
 
 function RouteComponent() {
   return (
-    <div>
+    <div className="flex items-center justify-center min-h-[75vh] px-4 py-12">
       <SignUp
-      routing='path'
+        routing="path"
         path="/signup"
         signInUrl="/signin"
         fallbackRedirectUrl={'/dashboard'}

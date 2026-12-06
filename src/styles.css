@@ -3,11 +3,11 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-linen: #f5f1e8;
-  --color-stone: #dad3c5;
-  --color-brick: #963f32;
-  --color-olive: #3d4937;
-  --color-ink: #222824;
+  --color-linen: #f5f2ed;
+  --color-ink: #202d40;
+  --color-blue: #294b75;
+  --color-copper: #a64f25;
+  --color-apricot: #ebc4a5;
   --font-heading: 'Fraunces Variable', Georgia, serif;
   --font-body: 'DM Sans Variable', sans-serif;
 }
@@ -54,8 +54,14 @@ body {
     @apply text-xl;
   }
 
-  p, li {
+  p,
+  li {
     @apply text-base leading-relaxed;
   }
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    @apply outline-2 outline-offset-4 outline-blue;
+  }
 }
-

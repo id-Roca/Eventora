@@ -2,11 +2,11 @@ import { Link } from '@tanstack/react-router'
 
 export default function Hero() {
   return (
-    <section className="grid md:grid-cols-2 items-center gap-4 max-w-full] mx-auto px-6 py-8">
-      <div className="flex flex-col items-center gap-6">
-        <h1 className="text-6xl lg:text-7xl font-normal">
+    <section className="grid lg:grid-cols-2  items-center gap-4 max-w-full mx-auto px-6 py-8">
+      <div className="flex flex-col items-center text-center gap-6">
+        <h1 className="text-6xl lg:text-7xl xl:text-8xl font-normal mt-4">
           Life happens
-          <span className="block italic text-brick">together.</span>
+          <span className="block italic text-copper">together.</span>
         </h1>
 
         <p className="text-xl max-w-md">
@@ -16,7 +16,7 @@ export default function Hero() {
 
         <Link
           to="/events"
-          className="bg-olive text-white px-6 py-3 rounded-md hover:bg-ink"
+          className="bg-blue text-white text-lg px-6 py-4 rounded-lg hover:bg-copper transition-colors"
         >
           Explore events →
         </Link>
