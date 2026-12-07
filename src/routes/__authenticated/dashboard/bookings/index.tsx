@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 import { useUser } from '@clerk/react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { getBookingByUserId, deleteBooking } from '#/api/bookings'
@@ -66,39 +66,73 @@ function BookingsOverview() {
   }
 
   return (
-    <div>
-      <h1>My bookings</h1>
+    <div className="max-w-6xl mx-auto space-y-8">
+      <h1 className="text-4xl md:text-5xl font-normal">
+        My <span className="italic text-copper">bookings.</span>
+      </h1>
 
-      {data.map((booking) => {
-        const bookedEvent = eventsQuery.data.find(
-          (event) => event.id === booking.eventId,
-        )
+      <ul className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+        {data.map((booking) => {
+          const bookedEvent = eventsQuery.data.find(
+            (event) => event.id === booking.eventId,
+          )
 
-        if (!bookedEvent) {
-          return <p key={booking.id}>Event not found</p>
-        }
+          if (!bookedEvent) {
+            return <li key={booking.id}>Event not found</li>
+          }
 
-        return (
-          <div key={booking.id}>
-            <EventCard event={bookedEvent} />
-            <p>Tickets booked: {booking.quantity}</p>
-            <p>Total price: {booking.totalPrice} €</p>
-            <button
-              onClick={() => {
-                cancelMutation.mutate(booking)
-              }}
-              disabled={cancelMutation.isPending}
+          return (
+            <li
+              key={booking.id}
+              className="bg-white rounded-xl border border-ink/20 overflow-hidden flex flex-col"
             >
-              {' '}
-              Cancel my booking
-            </button>
+              <EventCard event={bookedEvent} />
 
-            {cancelMutation.isSuccess && <p>Booking successfully cancelled!</p>}
+              <div className="p-5 space-y-4 mt-auto">
+                <dl className="flex justify-between gap-4">
+                  <div>
+                    <dt className="text-sm">Tickets booked</dt>
+                    <dd className="text-lg font-semibold">
+                      {booking.quantity}
+                    </dd>
+                  </div>
 
-            {cancelMutation.isError && <p>{cancelMutation.error.message}</p>}
-          </div>
-        )
-      })}
+                  <div>
+                    <dt className="text-sm">Total price</dt>
+                    <dd className="text-lg font-semibold">
+                      {booking.totalPrice} €
+                    </dd>
+                  </div>
+                </dl>
+
+                <button
+                  type="button"
+                  onClick={() => cancelMutation.mutate(booking)}
+                  disabled={cancelMutation.isPending}
+                  aria-label={`Cancel my booking for ${bookedEvent.title}`}
+                  className="w-full border border-copper text-copper rounded-lg px-4 py-3 hover:bg-copper hover:text-white disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper transition-colors"
+                >
+                  Cancel my booking
+                </button>
+              </div>
+            </li>
+          )
+        })}
+      </ul>
+
+      <div role="status">
+        {cancelMutation.isSuccess && (
+          <p className="bg-apricot text-ink p-4 rounded-lg">
+            Booking successfully cancelled!
+          </p>
+        )}
+      </div>
+
+      {cancelMutation.isError && (
+        <p role="alert" className="text-copper">
+          {cancelMutation.error.message}
+        </p>
+      )}
     </div>
   )
 }

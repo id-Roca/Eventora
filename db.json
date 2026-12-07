@@ -23,7 +23,7 @@
       "location": "Nuremberg, Bavaria, Germany",
       "price": 25,
       "capacity": 12,
-      "availableSpots": 3,
+      "availableSpots": 0,
       "format": "in-person"
     },
     {
@@ -313,7 +313,16 @@
       "format": "in-person"
     }
   ],
-  "bookings": [],
+  "bookings": [
+    {
+      "userId": "user_3MxZuTMNzHbRX6trzJ1IKFujsVf",
+      "eventId": "2",
+      "quantity": 3,
+      "totalPrice": 75,
+      "bookedAt": "2026-12-07T07:24:22.821Z",
+      "id": "r01GG3ggsKU"
+    }
+  ],
   "favorites": [],
   "$schema": "./node_modules/json-server/schema.json"
 }

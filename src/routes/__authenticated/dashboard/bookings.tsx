@@ -7,7 +7,6 @@ export const Route = createFileRoute('/__authenticated/dashboard/bookings')({
 function RouteComponent() {
   return (
     <>
-      <div>Hello from</div>
     <Outlet />
     </>
   )
